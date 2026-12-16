@@ -9,6 +9,8 @@ LINE = (
 
 
 def main() -> None:
+    # Gate guard: the entry must be 1-200 characters of UTF-8 text.
+    assert 1 <= len(LINE) <= 200
     out = os.environ.get("ENTRY_OUT", "/output/entry.txt")
     parent = os.path.dirname(out)
     if parent:
